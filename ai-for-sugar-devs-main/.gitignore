@@ -1,0 +1,13 @@
+*.zip
+!packages/
+!packages/**/*.zip
+*.DS_Store
+*.idea
+api-examples/java/.idea
+api-examples/java/target
+node_modules/
+__pycache__/
+*.py[cod]
+build/
+output/
+reference/sugar*
