@@ -51,3 +51,15 @@ PHP 8.0.30 lint passed for 24 source files, builder, and root manifest. ZIP inte
 ## User-confirmed installation — v1.0.2 (2026-12-04)
 
 User confirmed v1.0.2 is installed and provided a screenshot showing FCCB Category in Studio. This supports successful package installation and module visibility. The install log no longer shows the empty-SQL table failure; it ends with a 404 on the FCCB Elasticsearch index. Full-text-search indexing remains pending and requires target Admin > Search validation.
+
+## UI parity — v1.0.3 (2026-12-04)
+
+- **Approval scope/date:** User approved `modules/FCCB_Category/reports/ui-parity-report.md` on 2026-12-04 (“approve”), including Sugar’s standard tags capability.
+- Created the additive package `Packages/BSELCMS_FCCB_Category_V1.0.3/`. Existing v1.0.0, v1.0.1, and v1.0.2 package sources and release archives were not modified.
+- Added FCCB-specific 16px GIF and 32px PNG module icons under `icons/default/images/`, registered with the Module Loader `image_dir` entry and application `moduleIconList` alias `FC`.
+- Expanded standard filters to all records, assigned to me, favorites, recently viewed, and recently created; kept quick search on `name` and added default filter fields for name, tags, and assignment/favorite controls.
+- Added the BOA-reference base list, record, duplicate-check, mass-update, search-list, subpanel-list, metafiles, and mobile list/edit/detail metadata, with module identifiers changed to FCCB. BOA-specific activity-card behavior and assets were excluded.
+- Enabled Sugar’s standard `taggable` vardef template to support the approved tag filter and record view. No FCCB business fields or relationships were introduced.
+- Release ZIP: `Packages/BSELCMS_FCCB_Category_V1.0.3/releases/BSELCMS_FCCB_Category_V1.0.3.zip`. SHA-256: `EE37A019D2C7747E8C7BB98A0C4B69DB0A8C4A1261DF4E684E3D394AC4D2459D`.
+- Static archive inspection found the expected manifest, bean, application language, views, filters, metafiles, and all four FCCB icon assets (38 entries total); ZIP entries were readable and icon artwork was visually inspected. The PHP CLI is unavailable in this workspace, so PHP lint and execution of `pack.php` could not be performed. The release archive was assembled from the approved package source and equivalent install mappings using PowerShell/.NET.
+- DEV target installation, icon rendering in Sugar, list/filter/record actions, mobile behavior, and Elasticsearch indexing remain unverified. Install v1.0.3 in DEV and complete the validation plan in the UI parity report. The prior Elasticsearch index 404 is separate from these UI changes.
