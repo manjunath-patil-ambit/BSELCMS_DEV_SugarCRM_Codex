@@ -64,3 +64,7 @@ The full install trace shows v1.0.1 copying and registering the FCCB module, the
 The v1.0.1 vardefs had an empty `fields` array and no `VardefManager::createVardef()` call. The supplied BOA Module Builder package includes this call after its empty business-field list. v1.0.2 now calls `VardefManager::createVardef('FCCB_Category', 'FCCB_Category', ['basic', 'team_security', 'assignable'])`, adding standard Sugar fields needed for the base table without adding business fields.
 
 Static validation passed using PHP 8.0.30 for 24 source PHP files, builder, and root manifest; all 25 ZIP entries were readable and the expected manifest/vardef mappings were confirmed. SHA-256 is recorded in the v1.0.2 scan report. DEV table creation and cache rebuild remain pending.
+
+## User-confirmed installation — v1.0.2 (2026-12-04)
+
+The user confirmed v1.0.2 installed and supplied a screenshot showing `FCCB Category` listed in Studio. The v1.0.2 install trace shows the table creation step and does not contain the prior empty-SQL table failure or an emergency package uninstall. The trace ends with an Elasticsearch HTTP 404 for the FCCB module index; full-text-search indexing remains pending. This confirms Studio visibility per user evidence, not independent record CRUD or search validation.

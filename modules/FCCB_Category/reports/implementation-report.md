@@ -47,3 +47,7 @@ The v1.0.1 install trace shows an empty SQL query reaching `mysqli_query()` from
 Created `Packages/BSELCMS_FCCB_Category_V1.0.2/` with the SugarObject VardefManager template-generation pattern shown in the supplied BOA package. Its vardefs call `VardefManager::createVardef('FCCB_Category', 'FCCB_Category', ['basic', 'team_security', 'assignable'])`, providing Sugar's standard module fields and leaving business fields empty. v1.0.1 remains unchanged.
 
 PHP 8.0.30 lint passed for 24 source files, builder, and root manifest. ZIP integrity, bean/copy mappings, and the VardefManager call passed static inspection. SHA-256: `161C28898D8AB33A2C35BA7909ECACFC429D09196D0B8196F30FC9A248961808`. DEV table-creation and cache-rebuild validation remain outstanding.
+
+## User-confirmed installation — v1.0.2 (2026-12-04)
+
+User confirmed v1.0.2 is installed and provided a screenshot showing FCCB Category in Studio. This supports successful package installation and module visibility. The install log no longer shows the empty-SQL table failure; it ends with a 404 on the FCCB Elasticsearch index. Full-text-search indexing remains pending and requires target Admin > Search validation.
