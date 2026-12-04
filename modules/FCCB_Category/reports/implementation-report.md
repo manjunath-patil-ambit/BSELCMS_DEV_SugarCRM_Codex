@@ -30,3 +30,12 @@ No installation, commit, push, or deployment was performed. Existing untracked r
 
 
 
+
+## Install-failure remediation — v1.0.1 (2026-12-04)
+
+- User directed the team to use `references/BSE_Base_BOA_Upload_1_0.zip` as the Module Builder package reference and create an updated package.
+- The install log identified `Class FCCB_Category cannot be loaded`; v1.0.0 had the bean registration pointing into the ZIP's `src/` folder while copying the bean to the installed `modules/FCCB_Category/` path.
+- Created `Packages/BSELCMS_FCCB_Category_V1.0.1/`, preserving v1.0.0 unchanged. The v1.0.1 manifest now points `beans.path` to `modules/FCCB_Category/FCCB_Category.php`, packages module files at ZIP-root `SugarModules/`, copies the module folder as one unit, and registers application language separately, matching the supplied reference package pattern.
+- Kept the existing FCCB module identity, display label, package ID, and empty-module scope. No BOA customizations were copied.
+- Static validation: 24 source PHP files, builder, and root ZIP manifest passed PHP 8.0.30 lint; ZIP contains 25 readable entries, mappings resolve, and checksum is recorded in the package scanning report.
+- Target DEV Module Loader installation and search service/global-search behavior remain unverified. The supplied fatal is a PHP bean-class loading error; it does not show an Elasticsearch service error.

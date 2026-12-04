@@ -28,6 +28,8 @@ This manifest is the authoritative index for sources used to make SugarCRM-speci
 | REF-010 | AI for Sugar Devs templates, gotchas and package notes | Supplied toolkit version | `ai-for-sugar-devs-main/templates/`, `reference/installdefs_cheatsheet.md`, `reference/module_anatomy.md`, `reference/common_gotchas.md`, `skills/` | 2026-11-16 | **Reviewed selectively**; patterns require target-version verification; legacy instructions to skip approval are superseded by this workspace's `AGENTS.md` |
 | REF-011 | Sugar Developer Guide 25.1 — Module Loader and Introduction to the Manifest | 25.1 guide; not Build 20 instance validation | `https://support.sugarai.com/documentation/sugar_developer/sugar_developer_guide_25.1/architecture/module_loader/`; `https://support.sugarai.com/documentation/sugar_developer/sugar_developer_guide_25.1/architecture/module_loader/introduction_to_the_manifest/` | 2026-12-04 | Official Sugar documentation consulted for general manifest keys and installdefs mapping; target instance/edition behavior remains unverified |
 
+| REF-012 | User-supplied Sugar Module Builder package example | SugarCRM 25.1.3 / package `BSE_Base_BOA_Upload_1_0` v1.0 | `references/BSE_Base_BOA_Upload_1_0.zip` | 2026-12-04 | Inspected root manifest, `beans.path`, directory copy mapping, application language mapping, and vardefs; useful local comparator, not independent proof of FCCB installation success |
+
 ## Source precedence
 1. Approved, version-specific SugarCRM 25.1.3 documentation and behavior verified on a 25.1.3 Build 20 instance govern product compatibility.
 2. Approved organization standards govern local naming, review and deployment choices where they do not conflict with SugarCRM requirements.
