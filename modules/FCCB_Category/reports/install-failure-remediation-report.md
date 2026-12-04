@@ -56,3 +56,11 @@ The reference ZIP is a Sugar Module Builder package targeting Sugar 25.1.3. It p
 Implemented as `Packages/BSELCMS_FCCB_Category_V1.0.1/`. The Module Loader bean path now names the installed bean destination, and the ZIP/module copy layout follows the supplied Module Builder reference. The package retains ID `BSE_FCCB_Category`, target version declaration 25.1.3, display label `FCCB Category`, and empty business-module scope. Existing v1.0.0 and the reference ZIP were left unchanged.
 
 PHP 8.0.30 lint passed for the 24 PHP source files, builder, and generated root manifest. ZIP integrity and mappings passed static inspection; SHA-256: `79BEC8E0197A8FFCA3FCECEE78F67F28CF9F649D5C08845719C509F72A3529D8`. DEV installation, PHP 8.4.27 lint, and Elasticsearch/global-search runtime checks remain pending.
+
+## Empty-SQL table-creation failure — v1.0.2 (2026-12-04)
+
+The full install trace shows v1.0.1 copying and registering the FCCB module, then entering `ModuleInstaller:Installing Bean : FCCB_Category` and `SugarBean->create_tables()`. It aborts with `ValueError: mysqli_query(): Argument #2 ($query) must not be empty`. This is the first install failure. The ImportMap/UsersLastImport class-loading errors occur after emergency uninstall during cache rebuilding.
+
+The v1.0.1 vardefs had an empty `fields` array and no `VardefManager::createVardef()` call. The supplied BOA Module Builder package includes this call after its empty business-field list. v1.0.2 now calls `VardefManager::createVardef('FCCB_Category', 'FCCB_Category', ['basic', 'team_security', 'assignable'])`, adding standard Sugar fields needed for the base table without adding business fields.
+
+Static validation passed using PHP 8.0.30 for 24 source PHP files, builder, and root manifest; all 25 ZIP entries were readable and the expected manifest/vardef mappings were confirmed. SHA-256 is recorded in the v1.0.2 scan report. DEV table creation and cache rebuild remain pending.

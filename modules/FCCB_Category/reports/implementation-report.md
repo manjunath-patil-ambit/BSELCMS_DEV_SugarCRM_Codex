@@ -39,3 +39,11 @@ No installation, commit, push, or deployment was performed. Existing untracked r
 - Kept the existing FCCB module identity, display label, package ID, and empty-module scope. No BOA customizations were copied.
 - Static validation: 24 source PHP files, builder, and root ZIP manifest passed PHP 8.0.30 lint; ZIP contains 25 readable entries, mappings resolve, and checksum is recorded in the package scanning report.
 - Target DEV Module Loader installation and search service/global-search behavior remain unverified. The supplied fatal is a PHP bean-class loading error; it does not show an Elasticsearch service error.
+
+## Table-creation fix — v1.0.2 (2026-12-04)
+
+The v1.0.1 install trace shows an empty SQL query reaching `mysqli_query()` from `SugarBean->create_tables()` while ModuleInstaller creates the `FCCB_Category` bean table. The ImportMap/UsersLastImport class-loading errors appear later during emergency uninstall/cache rebuilding.
+
+Created `Packages/BSELCMS_FCCB_Category_V1.0.2/` with the SugarObject VardefManager template-generation pattern shown in the supplied BOA package. Its vardefs call `VardefManager::createVardef('FCCB_Category', 'FCCB_Category', ['basic', 'team_security', 'assignable'])`, providing Sugar's standard module fields and leaving business fields empty. v1.0.1 remains unchanged.
+
+PHP 8.0.30 lint passed for 24 source files, builder, and root manifest. ZIP integrity, bean/copy mappings, and the VardefManager call passed static inspection. SHA-256: `161C28898D8AB33A2C35BA7909ECACFC429D09196D0B8196F30FC9A248961808`. DEV table-creation and cache-rebuild validation remain outstanding.

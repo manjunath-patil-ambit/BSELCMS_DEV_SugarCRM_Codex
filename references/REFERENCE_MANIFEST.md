@@ -30,6 +30,8 @@ This manifest is the authoritative index for sources used to make SugarCRM-speci
 
 | REF-012 | User-supplied Sugar Module Builder package example | SugarCRM 25.1.3 / package `BSE_Base_BOA_Upload_1_0` v1.0 | `references/BSE_Base_BOA_Upload_1_0.zip` | 2026-12-04 | Inspected root manifest, `beans.path`, directory copy mapping, application language mapping, and vardefs; useful local comparator, not independent proof of FCCB installation success |
 
+| REF-013 | Sugar Developer Guide — Models | 25.2 guide; general SugarObject/VardefManager behavior, not target Build 20 verification | `https://support.sugarai.com/documentation/sugar_developer/sugar_developer_guide_25.2/data_framework/models/` | 2026-12-04 | Describes `VardefManager::createVardef()` applying default/assignable/team-security templates; corroborating pattern only. Target-specific use is grounded in REF-012 user-supplied 25.1.3 Module Builder ZIP. |
+
 ## Source precedence
 1. Approved, version-specific SugarCRM 25.1.3 documentation and behavior verified on a 25.1.3 Build 20 instance govern product compatibility.
 2. Approved organization standards govern local naming, review and deployment choices where they do not conflict with SugarCRM requirements.
