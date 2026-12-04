@@ -151,7 +151,7 @@ If no builder exists, follow the approved fallback in Section 2 and create a pro
 Maintain one versioned package folder per package release:
 
 ```text
-packages/BSELCMS_<PACKAGE_NAME>_V<MAJOR>.<MINOR>.<PATCH>/
+Packages/BSELCMS_<PACKAGE_NAME>_V<MAJOR>.<MINOR>.<PATCH>/
 ├── src/
 ├── reports/
 ├── pack.php
@@ -162,7 +162,7 @@ packages/BSELCMS_<PACKAGE_NAME>_V<MAJOR>.<MINOR>.<PATCH>/
 Example for package `BOA_Basis_of_Allotment`, version `1.0.0`:
 
 ```text
-packages/BSELCMS_BOA_Basis_of_Allotment_V1.0.0/
+Packages/BSELCMS_BOA_Basis_of_Allotment_V1.0.0/
 ```
 
 Maintain this structure inside that package folder:
@@ -170,19 +170,19 @@ Maintain this structure inside that package folder:
 **Package source:**
 
 ```text
-packages/BSELCMS_<PACKAGE_NAME>_V<VERSION>/src/
+Packages/BSELCMS_<PACKAGE_NAME>_V<VERSION>/src/
 ```
 
 **Reports:**
 
 ```text
-packages/BSELCMS_<PACKAGE_NAME>_V<VERSION>/reports/
+Packages/BSELCMS_<PACKAGE_NAME>_V<VERSION>/reports/
 ```
 
 **Installable release ZIP:**
 
 ```text
-packages/BSELCMS_<PACKAGE_NAME>_V<VERSION>/releases/
+Packages/BSELCMS_<PACKAGE_NAME>_V<VERSION>/releases/
 ```
 
 Keep source files, reports, builder scripts and release ZIPs separate.
@@ -233,14 +233,14 @@ BSELCMS_<PACKAGE_NAME>_V<MAJOR>.<MINOR>.<PATCH>.zip
 Example:
 
 ```text
-packages/BSELCMS_BOA_Basis_of_Allotment_V1.0.0/
-packages/BSELCMS_BOA_Basis_of_Allotment_V1.0.0/releases/BSELCMS_BOA_Basis_of_Allotment_V1.0.0.zip
+Packages/BSELCMS_BOA_Basis_of_Allotment_V1.0.0/
+Packages/BSELCMS_BOA_Basis_of_Allotment_V1.0.0/releases/BSELCMS_BOA_Basis_of_Allotment_V1.0.0.zip
 ```
 
 **The final ZIP must be written only to:**
 
 ```text
-packages/BSELCMS_<PACKAGE_NAME>_V<VERSION>/releases/
+Packages/BSELCMS_<PACKAGE_NAME>_V<VERSION>/releases/
 ```
 
 Do not write ZIP files into the source, reports, builder, or skills/toolkit directories.
@@ -373,7 +373,7 @@ Generate the following reports:
 Save all reports under:
 
 ```text
-packages/BSELCMS_<PACKAGE_NAME>_V<VERSION>/reports/
+Packages/BSELCMS_<PACKAGE_NAME>_V<VERSION>/reports/
 ```
 
 No field creation summary or annexure clarification report is required.
@@ -455,7 +455,7 @@ After approval:
 - Generate the manifest.
 - Apply correct SugarCRM `installdefs` sections.
 - Generate one complete-path copy mapping per copy-mapped file.
-- Generate the installable ZIP only under `packages/BSELCMS_<PACKAGE_NAME>_V<VERSION>/releases/`.
+- Generate the installable ZIP only under `Packages/BSELCMS_<PACKAGE_NAME>_V<VERSION>/releases/`.
 
 ### Phase 5 — Validation
 

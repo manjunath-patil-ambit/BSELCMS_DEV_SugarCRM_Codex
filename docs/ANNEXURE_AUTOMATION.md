@@ -35,7 +35,7 @@ Keep the supplied toolkit intact and treat it as the canonical source for those 
      --sugar-version 25.1.3
    ```
 
-6. Before invoking `package_builder.py`, confirm approval covers module mapping, bean class, package prefix/version, output path, fields and layout requirements. It writes ZIPs and reports, so never invoke it during analysis-only work. Inspect its CLI with `--help` when needed. Set `--output-root packages` to keep generated artifacts in the module-wise package area. Supply an existing Sugar source/bean mapping when available; never guess a custom bean class.
+6. Before invoking `package_builder.py`, confirm approval covers module mapping, bean class, package prefix/version, output path, fields and layout requirements. It writes ZIPs and reports, so never invoke it during analysis-only work. Inspect its CLI with `--help` when needed. Set `--output-root Packages` so annexure-generated packages are stored in the workspace-root package area. Supply an existing Sugar source/bean mapping when available; never guess a custom bean class.
 7. Review the generated ZIP, manifest compatibility, field definitions, report counts and manual actions. The checks are static; the pipeline reports runtime installation as unverified. Follow `docs/VALIDATION_CHECKLIST.md` and the target-instance install guide.
 
 ## Scope and verification limits

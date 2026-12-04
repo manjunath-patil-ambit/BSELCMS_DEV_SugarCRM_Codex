@@ -1,6 +1,6 @@
 # Module workspaces
 
-Create one child folder per approved SugarCRM module or delivery scope. A typical child folder contains:
+Create one child folder per approved SugarCRM module or delivery scope. A module folder contains the module's requirements, approvals and activity reports:
 
 ```text
 <ModuleName>/
@@ -8,14 +8,9 @@ Create one child folder per approved SugarCRM module or delivery scope. A typica
 ├── README.md                 # module identity, approval, status and delivery notes
 ├── requirements/
 │   └── requirements-matrix.md
-├── reports/
-│   ├── implementation-report.md
-│   └── delivery-report.md
-├── src/                      # package source staged for the module
-└── package/
-    ├── pack.php              # package-specific builder
-    ├── version
-    └── releases/
+└── reports/
+    ├── implementation-report.md
+    └── delivery-report.md
 ```
 
-Create these only for an actual approved request. Do not add sample Sugar module or field names here. Use unique, descriptive paths for reports and preserve prior releases.
+Store all package artifacts separately in the workspace-root `Packages/` directory. BSELCMS releases use `Packages/BSELCMS_<PackageName>_V<MAJOR>.<MINOR>.<PATCH>/` with `src/`, `reports/`, `pack.php`, `version`, and `releases/`. Annexure pipeline packages may use `Packages/<ExactModuleName>/` as documented in `docs/ANNEXURE_AUTOMATION.md`. Keep the source, builder, reports and ZIP together in their package folder. Preserve prior releases.
